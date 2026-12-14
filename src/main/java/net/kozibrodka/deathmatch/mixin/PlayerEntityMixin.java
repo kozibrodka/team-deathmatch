@@ -38,6 +38,9 @@ public abstract class PlayerEntityMixin extends LivingEntity implements ServPlay
         if(!constructed){
             Deathmatch.onPlayerConnect(world.getPlayer(this.name));
             constructed = true;
+            /// cooldown
+            setRespawnCooldown(10);
+            ///
         }
 
 
@@ -51,7 +54,8 @@ public abstract class PlayerEntityMixin extends LivingEntity implements ServPlay
                 if(Deathmatch.TEAM_BLUE.contains(this.name)){myTeam = 2;}
             }
 //            System.out.println(livingTick + "  desercja: " + deserting);
-            if(UtilsTDM.isInEnemyHome(this.x, this.z, myTeam == 1) || (!UtilsTDM.isInGameArea(this.x, this.z) && !UtilsTDM.isInTeamWeapons(this.x, this.y, myTeam == 1))){
+//            System.out.println(myTeam + " " + UtilsTDM.isInEnemyHome(this.x, this.z, myTeam == 1) + " " + UtilsTDM.isInGameArea(this.x, this.z) + " " + UtilsTDM.isInTeamWeapons(this.x, this.z, myTeam == 1));
+            if(UtilsTDM.isInEnemyHome(this.x, this.z, myTeam == 1) || (!UtilsTDM.isInGameArea(this.x, this.z) && !UtilsTDM.isInTeamWeapons(this.x, this.z, myTeam == 1))){
                 Deathmatch.addDirectMessage(world.getPlayer(this.name), "§4Return to combat area!");
                 if(deserting > 5){
                     damage(100);
@@ -63,9 +67,22 @@ public abstract class PlayerEntityMixin extends LivingEntity implements ServPlay
                 }
             }
         }
+        if(respawnCooldown > 0){
+            respawnCooldown--;
+        }
         if(livingTick > 24000){
             livingTick = 0;
         }
+    }
+
+    @Override
+    public void setRespawnCooldown(int seconds){
+        respawnCooldown = seconds*20;
+    }
+
+    @Override
+    public int getRespawnCooldown(){
+        return respawnCooldown;
     }
 
 
@@ -78,7 +95,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements ServPlay
     @Unique
     int deserting = 0;
     @Unique
-    boolean isRed;
+    int respawnCooldown;
 
     @Unique
     boolean constructed;

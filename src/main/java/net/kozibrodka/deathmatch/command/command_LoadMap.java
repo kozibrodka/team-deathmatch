@@ -36,6 +36,7 @@ public class command_LoadMap implements Command{
                     Deathmatch.gamePhase = Phase.WARMUP;
                     commandSource.sendFeedback("Team Deathmatch map loaded: " + strings[1].toLowerCase());
                     Deathmatch.allPlayerToLobby();
+                    Deathmatch.cleanAllInventories();
                 }else{
                     commandSource.sendFeedback("Wrong map name");
                 }

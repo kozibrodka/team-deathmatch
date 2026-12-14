@@ -21,6 +21,7 @@ public class TdmGlassBlock extends TemplateTranslucentBlock {
         return ClientListener.glass;
     }
 
+    @Override
     public int getDroppedItemCount(Random random) {
         return 1;
     }

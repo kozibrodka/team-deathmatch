@@ -2,6 +2,7 @@ package net.kozibrodka.deathmatch.mixin;
 
 import net.kozibrodka.deathmatch.events.Deathmatch;
 import net.kozibrodka.deathmatch.utils.Phase;
+import net.kozibrodka.deathmatch.utils.ServPlayerAccessor;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;

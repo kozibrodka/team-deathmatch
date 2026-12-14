@@ -2,8 +2,10 @@ package net.kozibrodka.deathmatch.block;
 
 import net.fabricmc.loader.api.FabricLoader;
 import net.kozibrodka.deathmatch.events.ClientListener;
+import net.kozibrodka.deathmatch.events.Deathmatch;
 import net.kozibrodka.deathmatch.events.Listener;
 import net.kozibrodka.deathmatch.utils.EnvToolTDM;
+import net.kozibrodka.deathmatch.utils.ServPlayerAccessor;
 import net.kozibrodka.deathmatch.utils.UtilsTDM;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.PlayerEntity;
@@ -28,6 +30,14 @@ public class KitBlock extends TemplateBlock {
         if(world.isRemote || EnvToolTDM.isEnvClient()){
             return false;
         }
+        /// respawnCooldown
+        int coolDown = ((ServPlayerAccessor)player).getRespawnCooldown();
+        if(coolDown > 0){
+            int seconds = (int) (coolDown/20);
+            Deathmatch.addDirectMessage(player, "Wait " + seconds + " seconds before respawning");
+            return false;
+        }
+        ///
         cleanInventory(player);
         player.heal(20);
         if(FabricLoader.getInstance().isModLoaded("sdk")){

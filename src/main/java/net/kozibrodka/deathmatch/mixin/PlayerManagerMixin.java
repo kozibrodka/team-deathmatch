@@ -2,6 +2,7 @@ package net.kozibrodka.deathmatch.mixin;
 
 import net.kozibrodka.deathmatch.events.Deathmatch;
 import net.kozibrodka.deathmatch.utils.Phase;
+import net.kozibrodka.deathmatch.utils.ServPlayerAccessor;
 import net.kozibrodka.deathmatch.utils.UtilsTDM;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
@@ -49,8 +50,6 @@ public class PlayerManagerMixin {
     }
 
 
-
-
     @Redirect(
             method = "respawnPlayer",
             at = @At(
@@ -70,6 +69,7 @@ public class PlayerManagerMixin {
     }
 
     @Shadow private MinecraftServer server;
+
 
 
 //    @Inject(method = "connectPlayer", at = @At(value = "RETURN", ordinal = 4))

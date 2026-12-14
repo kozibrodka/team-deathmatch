@@ -102,35 +102,25 @@ dependencies {
         exclude group: "babric", module: "fabric-loader"
     }
 
-    if (project.hasProperty("modmenu_version")) {
         modImplementation("net.danygames2014:modmenu:${project.modmenu_version}") {
             transitive = false
         }
-    }
 
-    if (project.hasProperty("glass_networking_version")) {
         modImplementation("net.glasslauncher.mods:glass-networking:${project.glass_networking_version}") {
             transitive = false
         }
-    }
 
-    if (project.hasProperty("gcapi_version")) {
         modImplementation("net.glasslauncher.mods:GlassConfigAPI:${project.gcapi_version}") {
             transitive = false
         }
-    }
 
-    if (project.hasProperty("alwaysmoreitems_version")) {
         modImplementation("net.glasslauncher.mods:AlwaysMoreItems:${project.alwaysmoreitems_version}") {
             transitive = false
         }
-    }
 
-    if (project.hasProperty("retrocommands_version")) {
         modImplementation("maven.modrinth:retrocommands:${project.retrocommands_version}-b1.7.3") {
             transitive = false
         }
-    }
 
 //    if (project.hasProperty("spawneggs_version")) {
 //        modImplementation("net.danygames2014:spawneggs:${project.spawneggs_version}") {
@@ -138,11 +128,9 @@ dependencies {
 //        }
 //    }
 
-    if (project.hasProperty("bhcreative_version")) {
         modImplementation("maven.modrinth:bh-creative:${project.bhcreative_version}-b1.7.3") {
             transitive = false
         }
-    }
 //
 //    if (project.hasProperty("accessoryapi_version")) {
 //        modImplementation("maven.modrinth:accessory-api:${project.accessoryapi_version}") {
@@ -150,40 +138,30 @@ dependencies {
 //        }
 //    }
 
-    if (project.hasProperty("whatsthis_version")) {
         modImplementation("net.danygames2014:WhatsThis:${project.whatsthis_version}") {
             transitive = false
         }
-    }
 
 //    if (project.hasProperty("nyalib_version")) {
 //        modImplementation("net.danygames2014:NyaLib:${project.nyalib_version}")
 //    }
 
-    if (project.hasProperty("uniwrench_version")) {
         modImplementation("net.danygames2014:UniWrench:${project.uniwrench_version}") {
             transitive = false
         }
-    }
 
     // Runtime-Only Mods
-    if (project.hasProperty("debugutilities_version")) {
         modRuntimeOnly("net.danygames2014:DebugUtilities:${project.debugutilities_version}"){
             transitive = false
         }
-    }
 
-    if (project.hasProperty("retroauth_version")) {
         modRuntimeOnly("maven.modrinth:retroauth:${project.retroauth_version}-b1.7.3") {
             transitive = false
         }
-    }
 
-    if (project.hasProperty("unitweaks_version")) {
         modRuntimeOnly("maven.modrinth:unitweaks:${project.unitweaks_version}-b1.7.3") {
             transitive = false
         }
-    }
 
     modRuntimeOnly("maven.modrinth:fast-stapi-intro:2.0.0-b1.7.3") {
         transitive = false
@@ -191,7 +169,7 @@ dependencies {
 
     modImplementation(files("libs/sdk-api-0.9.0.jar"))
     modImplementation(files("libs/SDK-MOD-0.4.4.jar"))
-    modImplementation(files("libs/betterworldoptions-0.4.2.jar"))
+//    modImplementation(files("libs/betterworldoptions-0.4.2.jar"))
 }
 
 processResources {

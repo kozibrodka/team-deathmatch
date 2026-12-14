@@ -24,7 +24,11 @@ public class command_Game implements Command {
                 if(Deathmatch.gamePhase == Phase.WARMUP || Deathmatch.gamePhase == Phase.AFTERMATH) {
                     Deathmatch.teamUpMissingPlayers();
                     Deathmatch.balanceTeamsSizes(player.world);
-                    Deathmatch.warmupReady = 900; ///600 - 30s
+                    if(Deathmatch.DEV_SETTING){
+                        Deathmatch.warmupReady = 60; ///600 - 30s
+                    }else{
+                        Deathmatch.warmupReady = 900; ///600 - 30s
+                    }
                     Deathmatch.gamePhase = Phase.STARTING;
                 }
             }

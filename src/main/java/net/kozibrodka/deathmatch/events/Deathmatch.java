@@ -13,12 +13,11 @@ import net.modificationstation.stationapi.api.event.tick.GameTickEvent;
 import net.modificationstation.stationapi.api.network.packet.PacketHelper;
 
 import java.rmi.ServerError;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class Deathmatch {
+
+    public static boolean DEV_SETTING = true;
 
     @EventListener
     public void tickGame(GameTickEvent.End event){
@@ -68,6 +67,7 @@ public class Deathmatch {
             matchClosure--;
             if(matchClosure == 1){
                 allPlayerToLobby();
+                cleanAllInventories();
                 gamePhase = Phase.AFTERMATH;
             }
         }else{
@@ -85,8 +85,11 @@ public class Deathmatch {
     /// -------------------------------------------------------------------------------------------------------------------------------------------- ///
 
     public int setTickets(int count){
-//        return count * 4; /// STANDARD
-        return 2; /// DEV DEBUG
+
+        if(DEV_SETTING){
+            return 2; /// DEV DEBUG
+        }else {
+        return count * 4; /// STANDARD //todo pomyśl
 //        if(count <= 2){
 //            return 5;
 //        }else if(count <= 4){
@@ -98,6 +101,7 @@ public class Deathmatch {
 //        }else{
 //            return 80;
 //        }
+        }
     }
 
     public static boolean balanceTeamsSizes(World world){
@@ -223,6 +227,19 @@ public class Deathmatch {
             ServerPlayerEntity player = (ServerPlayerEntity) playerObj;
             ((ServPlayerAccessor)player).resetTeam();
         }
+    }
+
+    public static void cleanAllInventories(){
+        for (Object playerObj : UtilsTDM.mcServ.playerManager.players){
+            ServerPlayerEntity player = (ServerPlayerEntity) playerObj;
+            cleanInventory(player);
+            player.currentScreenHandler.sendContentUpdates();
+        }
+    }
+
+    public static void cleanInventory(PlayerEntity player){
+        Arrays.fill(player.inventory.main, null);
+        Arrays.fill(player.inventory.armor, null);
     }
 
 
